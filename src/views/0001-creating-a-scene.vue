@@ -1,11 +1,19 @@
 <script setup lang="ts">
-import * as THREE from 'three';
+import {
+  BoxGeometry,
+  Color,
+  Mesh,
+  MeshBasicMaterial,
+  PerspectiveCamera,
+  Scene,
+  WebGLRenderer,
+} from 'three';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import LessonMeta from '../components/lesson-meta.vue';
 
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 
-let renderer: THREE.WebGLRenderer | null = null;
+let renderer: WebGLRenderer | null = null;
 let resizeObserver: ResizeObserver | null = null;
 
 onMounted(() => {
@@ -17,13 +25,13 @@ onMounted(() => {
 
   // Scene 是 Three.js 的根容器。后续创建的相机、灯光、网格、辅助线等对象，
   // 都需要放进这个场景或被场景中的对象间接引用，renderer 才知道要渲染什么。
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xf5f7fb);
+  const scene = new Scene();
+  scene.background = new Color(0xf5f7fb);
 
   // PerspectiveCamera 模拟人眼/真实相机的透视效果。
   // 参数依次是：垂直视野角度、宽高比、近裁剪面、远裁剪面。
   // 宽高比先给 1，真实值会在 resizeRenderer 中按 canvas 尺寸更新。
-  const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+  const camera = new PerspectiveCamera(75, 1, 0.1, 1000);
 
   // Three.js 默认相机位于原点并看向 -Z 方向。
   // 立方体也放在原点，所以需要把相机沿 Z 轴后移，才看得到物体。
@@ -31,7 +39,7 @@ onMounted(() => {
 
   // WebGLRenderer 负责把 scene + camera 的计算结果绘制到 canvas。
   // antialias 开启抗锯齿，让几何体边缘在学习 demo 中更清晰。
-  renderer = new THREE.WebGLRenderer({
+  renderer = new WebGLRenderer({
     canvas,
     antialias: true,
   });
@@ -41,14 +49,14 @@ onMounted(() => {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
   // Geometry 描述形状本身；BoxGeometry(1, 1, 1) 是边长为 1 的立方体。
-  const geometry = new THREE.BoxGeometry(1, 1, 1);
+  const geometry = new BoxGeometry(1, 1, 1);
 
   // Material 描述物体表面如何显示。
   // MeshBasicMaterial 不受灯光影响，适合第一课先专注 Scene/Camera/Renderer 的关系。
-  const material = new THREE.MeshBasicMaterial({ color: 0x25b05f });
+  const material = new MeshBasicMaterial({ color: 0x25b05f });
 
   // Mesh = Geometry + Material，是一个真正可以被加入场景并渲染出来的对象。
-  const cube = new THREE.Mesh(geometry, material);
+  const cube = new Mesh(geometry, material);
   scene.add(cube);
 
   const resizeRenderer = () => {
