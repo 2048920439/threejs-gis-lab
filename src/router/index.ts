@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
-import CreatingScene from '../views/0001-creating-a-scene.vue';
+import CreatingScene from '@/views/0001-creating-a-scene.vue';
 
 declare module 'vue-router' {
   interface RouteMeta {

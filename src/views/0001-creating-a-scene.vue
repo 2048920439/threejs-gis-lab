@@ -9,7 +9,7 @@ import {
   WebGLRenderer,
 } from 'three';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import LessonMeta from '../components/lesson-meta.vue';
+import LessonMeta from '@/components/lesson-meta.vue';
 
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 
