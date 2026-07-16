@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
-import CreatingScene from '../views/creating-a-scene.vue';
+import CreatingScene from '../views/0001-creating-a-scene.vue';
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -21,7 +21,7 @@ const routes: RouteRecordRaw[] = [
     component: CreatingScene,
     meta: {
       nav: {
-        title: '01 创建一个场景',
+        title: '0001 创建一个场景',
         group: 'Three.js Manual',
       },
     },
