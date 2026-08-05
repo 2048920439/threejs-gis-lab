@@ -3,6 +3,7 @@ import CreatingScene from '@/views/0001-creating-a-scene.vue';
 import CreatingText from '@/views/0002-creating-text.vue';
 import DrawingLines from '@/views/0003-drawing-lines.vue';
 import Fundamentals from '@/views/0004-fundamentals.vue';
+import Responsive from '@/views/0005-responsive.vue';
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -58,6 +59,17 @@ const routes: RouteRecordRaw[] = [
     meta: {
       nav: {
         title: '0004 基础',
+        group: 'Three.js Manual',
+      },
+    },
+  },
+  {
+    path: '/responsive',
+    name: 'responsive',
+    component: Responsive,
+    meta: {
+      nav: {
+        title: '0005 响应式设计',
         group: 'Three.js Manual',
       },
     },
