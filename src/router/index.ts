@@ -2,6 +2,7 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import CreatingScene from '@/views/0001-creating-a-scene.vue';
 import CreatingText from '@/views/0002-creating-text.vue';
 import DrawingLines from '@/views/0003-drawing-lines.vue';
+import Fundamentals from '@/views/0004-fundamentals.vue';
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -46,6 +47,17 @@ const routes: RouteRecordRaw[] = [
     meta: {
       nav: {
         title: '0003 画线',
+        group: 'Three.js Manual',
+      },
+    },
+  },
+  {
+    path: '/fundamentals',
+    name: 'fundamentals',
+    component: Fundamentals,
+    meta: {
+      nav: {
+        title: '0004 基础',
         group: 'Three.js Manual',
       },
     },
